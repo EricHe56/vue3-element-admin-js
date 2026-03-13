@@ -27,8 +27,10 @@ http.interceptors.request.use(
 
     if (config.headers.Authorization === "no-auth") {
       delete config.headers.Authorization;
+      delete config.headers["X-Token"];
     } else if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+      config.headers["X-Token"] = token;
     }
 
     return config;
