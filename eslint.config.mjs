@@ -83,8 +83,12 @@ export default [
     },
     plugins: {
       vue: pluginVue,
+      prettier: prettierPlugin,
     },
     rules: {
+      // Prettier 规则
+      "prettier/prettier": "error",
+
       // 基础规则
       "no-console": process.env.NODE_ENV === "production" ? "warn" : "off",
       "no-debugger": process.env.NODE_ENV === "production" ? "warn" : "off",
@@ -158,16 +162,6 @@ export default [
     },
   },
 
-  // Prettier 集成（必须放在最后）
-  {
-    plugins: {
-      prettier: prettierPlugin, // 将 Prettier 的输出作为 ESLint 的问题来报告
-    },
-    rules: {
-      ...configPrettier.rules,
-      "prettier/prettier": ["error", {}, { usePrettierrc: true }],
-      "arrow-body-style": "off",
-      "prefer-arrow-callback": "off",
-    },
-  },
+  // Prettier 配置，必须放在最后
+  configPrettier,
 ];
